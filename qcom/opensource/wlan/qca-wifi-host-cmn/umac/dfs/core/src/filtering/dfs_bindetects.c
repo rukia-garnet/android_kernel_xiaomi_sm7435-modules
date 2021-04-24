@@ -670,8 +670,10 @@ static inline void dfs_bin_success_print(
 			"ext_flag=%d MATCH filter=%u numpulses=%u thresh=%u refdur=%d refpri=%d primargin=%d",
 			ext_chan_flag, rf->rf_pulseid, numpulses,
 			rf->rf_threshold, refdur, refpri, primargin);
+#ifdef ENABLE_VERBOSE_DEBUG
 	dfs_print_delayline(dfs, &rf->rf_dl);
 	dfs_print_filter(dfs, rf);
+#endif
 }
 
 int dfs_bin_check(

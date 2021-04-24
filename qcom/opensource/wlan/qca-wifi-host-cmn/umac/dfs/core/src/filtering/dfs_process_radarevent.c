@@ -247,6 +247,7 @@ static bool dfs_is_real_radar(struct wlan_dfs *dfs,
 			target_ts = de->de_ts - de->de_time;
 	}
 
+#ifdef ENABLE_VERBOSE_DEBUG
 	if (dfs->dfs_debug_mask & WLAN_DEBUG_DFS2) {
 		dfs_print_delayline(dfs, &rf->rf_dl);
 
@@ -263,6 +264,7 @@ static bool dfs_is_real_radar(struct wlan_dfs *dfs,
 					pl->pl_elems[index].p_psidx_diff);
 		}
 	}
+#endif
 
 	/*
 	 * Walk through the pulse line and find pulse with target_ts.
@@ -513,10 +515,12 @@ void __dfs_process_radarevent(struct wlan_dfs *dfs,
 				}
 			}
 
+#ifdef ENABLE_VERBOSE_DEBUG
 			if (dfs->dfs_debug_mask & WLAN_DEBUG_DFS2)
 				if (rf->rf_patterntype !=
 						WLAN_DFS_RF_PATTERN_TYPE_1)
 					dfs_print_delayline(dfs, &rf->rf_dl);
+#endif
 
 			rf->rf_dl.dl_last_ts = this_ts;
 		}

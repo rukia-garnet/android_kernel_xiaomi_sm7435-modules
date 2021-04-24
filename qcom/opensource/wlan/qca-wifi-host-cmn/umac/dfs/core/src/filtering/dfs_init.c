@@ -351,7 +351,9 @@ int dfs_init_radar_filters(struct wlan_dfs *dfs,
 				rf->rf_filterlen, rf->rf_pulseid);
 	}
 
+#ifdef ENABLE_VERBOSE_DEBUG
 	dfs_print_filters(dfs);
+#endif
 
 	dfs->dfs_rinfo.rn_numbin5radars  = numb5radars;
 	if (dfs->dfs_b5radars) {
